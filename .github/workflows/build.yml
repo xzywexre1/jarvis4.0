@@ -17,7 +17,11 @@ jobs:
       - name: System packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y zip unzip autoconf automake libtool libtool-bin pkg-config cmake zlib1g-dev libncurses-dev libffi-dev libssl-dev autopoint gettext
+          sudo apt-get install -y ant zip unzip autoconf automake libtool libtool-bin pkg-config cmake zlib1g-dev libncurses-dev libffi-dev libssl-dev autopoint gettext
+      - name: Apache Ant
+        run: |
+          mkdir -p ~/.buildozer/android/platform
+          ln -s /usr/share/ant ~/.buildozer/android/platform/apache-ant-1.9.4
       - name: Buildozer
         run: pip install buildozer "cython<3.1" setuptools
       - name: Build
