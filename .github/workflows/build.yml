@@ -24,9 +24,16 @@ jobs:
           ln -s /usr/share/ant ~/.buildozer/android/platform/apache-ant-1.9.4
       - name: Buildozer
         run: pip install buildozer "cython<3.1" setuptools
+      - name: Download Android SDK
+        run: buildozer android debug || true
+      - name: Stable build tools
+        run: |
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;37.0.0"
       - name: Build
         run: buildozer android debug
       - uses: actions/upload-artifact@v6
         with:
           name: jarvis-apk
+          path: bin/*.apk
           path: bin/*.apk
